@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EUMETSAT 3D Globe</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div id="loading">Loading Earth texture…</div>
+
+    <header id="topbar">
+      <span id="sim-clock">–</span>
+    </header>
+
+    <aside id="sidebar">
+      <h1>EUMETSAT <span>3D Globe</span></h1>
+      <p class="tagline">
+        Interactive simulation of EUMETSAT's geostationary and polar-orbiting fleet.
+      </p>
+      <div id="spacecraft-list"></div>
+
+      <section class="controls">
+        <h2>Simulation</h2>
+        <div class="row">
+          <button id="btn-play" type="button">Pause</button>
+          <button id="btn-now" type="button">Reset to now</button>
+        </div>
+        <label class="row speed-row" for="speed">
+          Speed <span id="speed-value">300×</span>
+        </label>
+        <input type="range" id="speed" min="0" max="4" step="1" value="2" />
+        <label class="check">
+          <input type="checkbox" id="toggle-orbits" checked /> Orbit tracks
+        </label>
+        <label class="check">
+          <input type="checkbox" id="toggle-labels" checked /> Labels
+        </label>
+
+        <h2>Camera</h2>
+        <div class="row">
+          <button id="view-globe" type="button">Globe view</button>
+          <button id="view-geo" type="button">GEO belt view</button>
+        </div>
+      </section>
+
+      <footer>
+        Positions use simplified circular-orbit propagation with illustrative phasing —
+        not live TLE data. Distances are to scale; spacecraft sizes are exaggerated.
+      </footer>
+    </aside>
+
+    <section id="info" class="hidden" aria-live="polite"></section>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
