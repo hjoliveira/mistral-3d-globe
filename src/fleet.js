@@ -74,6 +74,48 @@ export const SPACECRAFT = [
       'First Metop Second Generation satellite, launched 13 August 2025 on Ariane 6. Carries IASI-NG, METimage, Microwave Sounder, Sentinel-5 and more, in the same mid-morning orbit as Metop.'
   },
   {
+    id: 'sentinel-3a',
+    name: 'Sentinel-3A',
+    subtitle: 'Copernicus · ocean & land monitoring',
+    kind: 'LEO',
+    color: '#fda4af',
+    status: 'Operational',
+    altitudeKm: 814.5,
+    inclinationDeg: 98.65,
+    raanDeg: 70,
+    phaseDeg: 0,
+    description:
+      'First Copernicus Sentinel-3 satellite, launched 16 February 2016 and operated by EUMETSAT. Sun-synchronous orbit at 814.5 km with a 10:00 local-time descending node; carries OLCI, SLSTR and the SRAL radar altimeter.'
+  },
+  {
+    id: 'sentinel-3b',
+    name: 'Sentinel-3B',
+    subtitle: 'Copernicus · ocean & land monitoring',
+    kind: 'LEO',
+    color: '#fb7185',
+    status: 'Operational',
+    altitudeKm: 814.5,
+    inclinationDeg: 98.65,
+    raanDeg: 70,
+    phaseDeg: 140,
+    description:
+      'Second Sentinel-3 satellite, launched 25 April 2018. Flies in the same 814.5 km sun-synchronous orbit as Sentinel-3A, about 140° out of phase, doubling ocean and land coverage.'
+  },
+  {
+    id: 'sentinel-3c',
+    name: 'Sentinel-3C',
+    subtitle: 'Copernicus · commissioning',
+    kind: 'LEO',
+    color: '#f43f5e',
+    status: 'Commissioning',
+    altitudeKm: 815,
+    inclinationDeg: 98.6,
+    raanDeg: 70,
+    phaseDeg: 250,
+    description:
+      'Third Sentinel-3 satellite, launched 15 September 2026 on Vega-C and currently in commissioning. Will secure continuity of the mission and eventually take over from Sentinel-3A.'
+  },
+  {
     id: 'sentinel-6mf',
     name: 'Sentinel-6 Michael Freilich',
     subtitle: 'Ocean altimetry · EUMETSAT/NASA/NOAA/ESA/CNES',

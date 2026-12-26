@@ -59,9 +59,11 @@ test('eciToScene maps ECI z (north) to scene +Y', () => {
   assertVectorClose(eciToScene([0, 7000, 0]), [0, 0, -kmToSceneUnits(7000)]);
 });
 
-test('orbitalPeriodMinutes reproduces published Metop and Sentinel-6 periods', () => {
+test('orbitalPeriodMinutes reproduces published Metop, Sentinel-3 and Sentinel-6 periods', () => {
   const metop = orbitalPeriodMinutes(817);
   assert.ok(metop > 100.5 && metop < 102, `Metop period ${metop}`);
+  const sentinel3 = orbitalPeriodMinutes(814.5);
+  assert.ok(sentinel3 > 100 && sentinel3 < 102, `Sentinel-3 period ${sentinel3}`);
   const sentinel6 = orbitalPeriodMinutes(1336);
   assert.ok(sentinel6 > 110 && sentinel6 < 114, `Sentinel-6 period ${sentinel6}`);
   const geo = orbitalPeriodMinutes(GEO_ALTITUDE_KM);
