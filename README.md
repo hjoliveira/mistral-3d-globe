@@ -9,6 +9,9 @@ no API keys.
 ## Features
 
 - **Textured 3D Earth** (NASA Blue Marble, bundled locally) with an atmospheric glow and a starfield.
+- **Day/night cycle with city lights**: a custom shader blends the day texture with a bundled NASA
+  Black Marble night texture along a soft terminator, with a warm sunset tint; the cycle follows
+  the simulation clock as the Earth rotates.
 - **Geostationary fleet**: Meteosat-12 at 0° and Meteosat-9 at 45.5°E (IODC), fixed above the
   equator at 35,786 km, with the geostationary belt drawn as a ring.
 - **Low-Earth-orbit fleet**: Metop-B, Metop-C and Metop-SG-A1 plus Sentinel-3A, Sentinel-3B and
@@ -105,6 +108,8 @@ This is a visualisation, not an orbit-determination tool:
   perturbations (drag, J2, …) are not modelled.
 - Earth rotation uses the standard GMST polynomial; GEO spacecraft are ideal geostationary
   (zero inclination and eccentricity).
+- The Sun's direction is fixed in the inertial frame, so there is no seasonal terminator tilt;
+  the day/night cycle comes from Earth's rotation.
 - Sub-satellite points are geocentric, not geodetic.
 - Spacecraft geometry is a **stylized approximation** of each family, not an engineering model.
   Attitude is simplified: LEO spacecraft point their antenna face at Earth and rotate their solar
@@ -139,8 +144,8 @@ local references in `index.html`. Requires Node 18+; no npm dependencies.
 
 ## Credits
 
-- Earth texture: **NASA Blue Marble**, bundled via the
-  [three-globe](https://github.com/vasturiano/three-globe) example assets (jsDelivr).
+- Earth textures: **NASA Blue Marble** (day) and **NASA Black Marble** (night lights), bundled via
+  the [three-globe](https://github.com/vasturiano/three-globe) example assets (jsDelivr).
 - Rendered with [Three.js](https://threejs.org/) r160 (MIT), loaded from jsDelivr.
 - Mission facts: [EUMETSAT](https://www.eumetsat.int/), [WMO OSCAR](https://space.oscar.wmo.int/),
   [eoPortal](https://www.eoportal.org/), [CEOS EO Handbook](https://database.eohandbook.com/).

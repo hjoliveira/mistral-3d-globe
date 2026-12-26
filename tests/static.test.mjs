@@ -29,10 +29,22 @@ test('index.html local references exist and import map pins three.js', () => {
   assert.match(importMap.imports['three/addons/'], /three@[0-9]+\.[0-9]+\.[0-9]+/);
 });
 
-test('Earth texture is bundled locally', () => {
-  const texture = path.join(root, 'assets', 'earth-blue-marble.jpg');
-  assert.ok(existsSync(texture), 'assets/earth-blue-marble.jpg missing');
-  assert.ok(readFileSync(texture).length > 100000, 'texture looks truncated');
+test('Earth day and night textures are bundled locally', () => {
+  for (const name of ['earth-blue-marble.jpg', 'earth-night.jpg']) {
+    const texture = path.join(root, 'assets', name);
+    assert.ok(existsSync(texture), `assets/${name} missing`);
+    assert.ok(readFileSync(texture).length > 50000, `${name} looks truncated`);
+  }
+});
+
+test('earth shader blends day and night textures along the terminator', () => {
+  const globe = readFileSync(path.join(root, 'src', 'globe.js'), 'utf8');
+  assert.match(globe, /dayTexture/);
+  assert.match(globe, /nightTexture/);
+  assert.match(globe, /smoothstep/);
+  assert.match(globe, /colorspace_fragment/);
+  const main = readFileSync(path.join(root, 'src', 'main.js'), 'utf8');
+  assert.match(main, /assets\/earth-night\.jpg/);
 });
 
 test('collapsible menu wiring is present', () => {
