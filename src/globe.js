@@ -153,3 +153,53 @@ export function createGeoRing() {
   });
   return new THREE.Line(geometry, material);
 }
+
+function createSunTexture(stops) {
+  if (typeof document === 'undefined') return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  for (const [offset, color] of stops) {
+    gradient.addColorStop(offset, color);
+  }
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 256, 256);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+export function createSun() {
+  const group = new THREE.Group();
+  const glow = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: createSunTexture([
+        [0, 'rgba(255, 240, 200, 0.55)'],
+        [0.25, 'rgba(255, 200, 120, 0.18)'],
+        [1, 'rgba(255, 180, 80, 0)']
+      ]),
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  glow.scale.setScalar(200);
+  const core = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: createSunTexture([
+        [0, 'rgba(255, 255, 255, 1)'],
+        [0.35, 'rgba(255, 248, 225, 1)'],
+        [0.55, 'rgba(255, 225, 160, 0.85)'],
+        [1, 'rgba(255, 200, 110, 0)']
+      ]),
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  core.scale.setScalar(50);
+  group.add(glow, core);
+  return group;
+}
