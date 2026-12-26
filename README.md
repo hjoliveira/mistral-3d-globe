@@ -70,7 +70,7 @@ and deploying this project site does not affect any other Pages site (such as a 
 | --- | --- |
 | Drag / scroll | Orbit / zoom the camera |
 | ✕ / ☰ button (top left) | Collapse / expand the sidebar menu |
-| Click a spacecraft (list or 3D marker) | Open its info panel with live position |
+| Click a spacecraft (list or 3D model) | Open its info panel with live position |
 | Follow | Lock the camera target onto a moving spacecraft |
 | Free camera | Stop following and return to the globe view |
 | Speed slider | Simulation speed: 1×, 60×, 300×, 1200×, 6000× |

@@ -110,12 +110,6 @@ export function createSpacecraftMesh(sat) {
   const group = new THREE.Group();
   const isGeo = sat.kind === 'GEO';
 
-  const marker = new THREE.Mesh(
-    new THREE.SphereGeometry(isGeo ? 0.05 : 0.018, 16, 12),
-    new THREE.MeshBasicMaterial({ color: new THREE.Color(sat.color) })
-  );
-  group.add(marker);
-
   const model = buildSpacecraftModel(sat.model);
   model.scale.setScalar(isGeo ? 0.06 : 0.02);
   group.add(model);
@@ -127,7 +121,6 @@ export function createSpacecraftMesh(sat) {
   hitArea.userData.satelliteId = sat.id;
   group.add(hitArea);
 
-  group.userData.marker = marker;
   group.userData.hitArea = hitArea;
   group.userData.wings = model.userData.wings;
   return group;
