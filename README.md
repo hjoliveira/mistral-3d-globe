@@ -74,7 +74,8 @@ and deploying this project site does not affect any other Pages site (such as a 
 ## Spacecraft data
 
 Orbit figures are the published nominal values (rounded); sources are the EUMETSAT mission
-pages, WMO OSCAR, CEOS/eoPortal and Wikipedia. Statuses reflect late 2026.
+pages, WMO OSCAR, CEOS/eoPortal and Wikipedia. Statuses were last verified on 26 December 2026; they are curated static data, not a live feed,
+and can drift out of date.
 
 | Spacecraft | Orbit | Altitude | Inclination | Notes |
 | --- | --- | --- | --- | --- |
@@ -87,7 +88,7 @@ pages, WMO OSCAR, CEOS/eoPortal and Wikipedia. Statuses reflect late 2026.
 | Sentinel-3B | Sun-synchronous polar | 814.5 km | 98.65° | Same plane as Sentinel-3A, ~140° out of phase |
 | Sentinel-3C | Sun-synchronous polar | 815 km | 98.6° | Launched Sep 2026, commissioning |
 | Sentinel-6 Michael Freilich | LEO | 1336 km | 66° | Ocean altimetry, non-sun-synchronous |
-| Sentinel-6B | LEO | 1336 km | 66° | Launched Nov 2025, commissioning |
+| Sentinel-6B | LEO | 1336 km | 66° | Operational since 30 Oct 2026 |
 
 ## Model and limitations
 
