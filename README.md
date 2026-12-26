@@ -1,5 +1,116 @@
-# mistral-3d-globe
+# EUMETSAT 3D Globe
 
-Interactive web app showing a 3D Earth with EUMETSAT spacecraft in orbit around it.
+An interactive, web-based 3D globe showing **EUMETSAT spacecraft in orbit around the Earth**.
+Built with [Three.js](https://threejs.org/) as a fully static site — no build step, no backend,
+no API keys.
 
-The application code is being added via pull request. Stay tuned.
+![Spacecraft](https://img.shields.io/badge/spacecraft-7-blue) ![Three.js](https://img.shields.io/badge/three.js-r160-orange)
+
+## Features
+
+- **Textured 3D Earth** (NASA Blue Marble, bundled locally) with an atmospheric glow and a starfield.
+- **Geostationary fleet**: Meteosat-12 at 0° and Meteosat-9 at 45.5°E (IODC), fixed above the
+  equator at 35,786 km, with the geostationary belt drawn as a ring.
+- **Low-Earth-orbit fleet**: Metop-B, Metop-C and Metop-SG-A1 in sun-synchronous polar orbits,
+  plus Sentinel-6 Michael Freilich and Sentinel-6B in a 66° inclined altimetry orbit.
+- **Physically consistent animation**: the Earth rotates at the sidereal rate (GMST), LEO
+  spacecraft propagate along their orbit planes, and GEO spacecraft stay fixed over their
+  longitude. Distances are to scale (spacecraft body sizes are exaggerated for visibility).
+- **Interactive UI**: click a spacecraft in the list or in the 3D scene to see mission facts and
+  its live sub-satellite point; follow a spacecraft with the camera; toggle orbit tracks and
+  labels; adjust simulation speed (1× to 6000×), pause, or reset to the current time.
+- **Camera presets**: globe view and a top-down view of the full geostationary belt.
+
+## Run it
+
+Any static file server works. For example:
+
+```bash
+python3 -m http.server 8080
+# or: npm run serve
+```
+
+Then open <http://localhost:8080>. Opening `index.html` via `file://` does not work because
+ES modules require HTTP.
+
+An internet connection is needed to load Three.js itself from the jsDelivr CDN (pinned to
+r160 via an import map in `index.html`); the Earth texture is bundled in `assets/`.
+
+## Deploy
+
+The repository root is the site root. On GitHub Pages, choose **Settings → Pages → Deploy from
+a branch → `main` / `(root)`**. There is nothing to build.
+
+## Controls
+
+| Control | Effect |
+| --- | --- |
+| Drag / scroll | Orbit / zoom the camera |
+| Click a spacecraft (list or 3D marker) | Open its info panel with live position |
+| Follow / Free camera | Lock the camera target onto a moving spacecraft |
+| Speed slider | Simulation speed: 1×, 60×, 300×, 1200×, 6000× |
+| Pause / Reset to now | Freeze time / jump back to the current UTC time |
+| Orbit tracks / Labels | Show or hide orbit lines and name labels |
+| Globe view / GEO belt view | Camera presets |
+
+## Spacecraft data
+
+Orbit figures are the published nominal values (rounded); sources are the EUMETSAT mission
+pages, WMO OSCAR, CEOS/eoPortal and Wikipedia. Statuses reflect late 2026.
+
+| Spacecraft | Orbit | Altitude | Inclination | Notes |
+| --- | --- | --- | --- | --- |
+| Meteosat-12 (MTG-I1) | Geostationary | 35,786 km | 0° | Prime full-disc imager at 0°, launched Dec 2022 |
+| Meteosat-9 (MSG-2) | Geostationary | 35,786 km | 0° | Indian Ocean Data Coverage at 45.5°E |
+| Metop-B | Sun-synchronous polar | 817 km | 98.7° | Morning orbit, 09:30 LST descending node |
+| Metop-C | Sun-synchronous polar | 817 km | 98.7° | Same plane as Metop-B |
+| Metop-SG-A1 | Sun-synchronous polar | 824 km | 98.7° | Launched Aug 2025, commissioning |
+| Sentinel-6 Michael Freilich | LEO | 1336 km | 66° | Ocean altimetry, non-sun-synchronous |
+| Sentinel-6B | LEO | 1336 km | 66° | Launched Nov 2025, commissioning |
+
+## Model and limitations
+
+This is a visualisation, not an orbit-determination tool:
+
+- LEO orbits are **circular Keplerian orbits** (period derived from altitude via
+  `T = 2π√(a³/μ)`), not SGP4 propagations of live TLEs.
+- **RAAN and in-orbit phasing are illustrative**, chosen to spread the fleet out visually;
+  the real spacecraft phasing changes over time. Sun-synchronous RAAN precession and orbital
+  perturbations (drag, J2, …) are not modelled.
+- Earth rotation uses the standard GMST polynomial; GEO spacecraft are ideal geostationary
+  (zero inclination and eccentricity).
+- Sub-satellite points are geocentric, not geodetic.
+
+## Project structure
+
+```
+index.html          import map (Three.js r160), layout, sidebar and info panel
+styles.css          dark glass UI
+src/main.js         scene setup, render loop, time simulation, UI wiring, camera follow
+src/globe.js        Three.js factories: Earth, atmosphere, starfield, spacecraft, orbit lines
+src/orbits.js       pure math: GMST, ECI↔scene transforms, circular-orbit propagation
+src/fleet.js        spacecraft catalogue (data only)
+assets/             bundled NASA Blue Marble Earth texture
+tests/              Node test suite (no dependencies)
+```
+
+## Tests
+
+```bash
+npm test        # or: node --test
+```
+
+The suite covers the orbital math (GMST reference values, period derivation, orbit closure,
+inclination vs. maximum latitude, GEO longitude invariance under Earth rotation, scene-frame
+consistency), fleet data integrity, JavaScript syntax of every browser module, and the
+local references in `index.html`. Requires Node 18+; no npm dependencies.
+
+## Credits
+
+- Earth texture: **NASA Blue Marble**, bundled via the
+  [three-globe](https://github.com/vasturiano/three-globe) example assets (jsDelivr).
+- Rendered with [Three.js](https://threejs.org/) r160 (MIT), loaded from jsDelivr.
+- Mission facts: [EUMETSAT](https://www.eumetsat.int/), [WMO OSCAR](https://space.oscar.wmo.int/),
+  [eoPortal](https://www.eoportal.org/), [CEOS EO Handbook](https://database.eohandbook.com/).
+
+This is an unofficial visualisation and is not affiliated with or endorsed by EUMETSAT.

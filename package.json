@@ -1,0 +1,11 @@
+{
+  "name": "mistral-3d-globe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D globe with EUMETSAT spacecraft in orbit. Static Three.js site, no build step.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080"
+  }
+}
