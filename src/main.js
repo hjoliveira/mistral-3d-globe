@@ -189,7 +189,7 @@ function selectSatellite(id) {
   infoEl.classList.remove('hidden');
   infoEl.querySelector('.close').addEventListener('click', closeInfo);
   infoEl.querySelector('.follow').addEventListener('click', () => startFollow(id));
-  infoEl.querySelector('.unfollow').addEventListener('click', stopFollow);
+  infoEl.querySelector('.unfollow').addEventListener('click', () => setView(GLOBE_VIEW));
   updateLiveInfo();
 }
 

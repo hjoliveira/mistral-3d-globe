@@ -46,3 +46,11 @@ test('collapsible menu wiring is present', () => {
   assert.match(css, /body\.menu-collapsed #sidebar/);
   assert.match(css, /body\.menu-collapsed #menu-toggle/);
 });
+
+test('free camera button stops following and returns to the globe view', () => {
+  const main = readFileSync(path.join(root, 'src', 'main.js'), 'utf8');
+  assert.ok(
+    main.includes("infoEl.querySelector('.unfollow').addEventListener('click', () => setView(GLOBE_VIEW))"),
+    'unfollow button should call setView(GLOBE_VIEW)'
+  );
+});
