@@ -132,16 +132,16 @@ export const SPACECRAFT = [
   {
     id: 'sentinel-6b',
     name: 'Sentinel-6B',
-    subtitle: 'Ocean altimetry · commissioning',
+    subtitle: 'Ocean altimetry · operational since 30 Oct 2026',
     kind: 'LEO',
     color: '#a78bfa',
-    status: 'Commissioning',
+    status: 'Operational',
     altitudeKm: 1336,
     inclinationDeg: 66,
     raanDeg: 150,
     phaseDeg: 120,
     description:
-      'Second Sentinel-6 altimetry satellite, launched November 2025. Joins Sentinel-6 Michael Freilich in the same 1336 km / 66° orbit to continue the sea-level record.'
+      'Second Sentinel-6 altimetry satellite, launched November 2025. Entered operational service on 30 October 2026 and is set to become the reference mission for high-precision ocean altimetry, flying in the same 1336 km / 66° orbit as Sentinel-6 Michael Freilich.'
   }
 ];
 
