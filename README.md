@@ -4,21 +4,23 @@ An interactive, web-based 3D globe showing **EUMETSAT spacecraft in orbit around
 Built with [Three.js](https://threejs.org/) as a fully static site — no build step, no backend,
 no API keys.
 
-![Spacecraft](https://img.shields.io/badge/spacecraft-7-blue) ![Three.js](https://img.shields.io/badge/three.js-r160-orange)
+![Spacecraft](https://img.shields.io/badge/spacecraft-10-blue) ![Three.js](https://img.shields.io/badge/three.js-r160-orange)
 
 ## Features
 
 - **Textured 3D Earth** (NASA Blue Marble, bundled locally) with an atmospheric glow and a starfield.
 - **Geostationary fleet**: Meteosat-12 at 0° and Meteosat-9 at 45.5°E (IODC), fixed above the
   equator at 35,786 km, with the geostationary belt drawn as a ring.
-- **Low-Earth-orbit fleet**: Metop-B, Metop-C and Metop-SG-A1 in sun-synchronous polar orbits,
-  plus Sentinel-6 Michael Freilich and Sentinel-6B in a 66° inclined altimetry orbit.
+- **Low-Earth-orbit fleet**: Metop-B, Metop-C and Metop-SG-A1 plus Sentinel-3A, Sentinel-3B and
+  Sentinel-3C in sun-synchronous polar orbits, and Sentinel-6 Michael Freilich and Sentinel-6B
+  in a 66° inclined altimetry orbit.
 - **Physically consistent animation**: the Earth rotates at the sidereal rate (GMST), LEO
   spacecraft propagate along their orbit planes, and GEO spacecraft stay fixed over their
   longitude. Distances are to scale (spacecraft body sizes are exaggerated for visibility).
 - **Interactive UI**: click a spacecraft in the list or in the 3D scene to see mission facts and
   its live sub-satellite point; follow a spacecraft with the camera; toggle orbit tracks and
-  labels; adjust simulation speed (1× to 6000×), pause, or reset to the current time.
+  labels; collapse the sidebar menu; adjust simulation speed (1× to 6000×), pause, or reset to
+  the current time.
 - **Camera presets**: globe view and a top-down view of the full geostationary belt.
 
 ## Run it
@@ -60,8 +62,10 @@ and deploying this project site does not affect any other Pages site (such as a 
 | Control | Effect |
 | --- | --- |
 | Drag / scroll | Orbit / zoom the camera |
+| ✕ / ☰ button (top left) | Collapse / expand the sidebar menu |
 | Click a spacecraft (list or 3D marker) | Open its info panel with live position |
-| Follow / Free camera | Lock the camera target onto a moving spacecraft |
+| Follow | Lock the camera target onto a moving spacecraft |
+| Free camera | Stop following and return to the globe view |
 | Speed slider | Simulation speed: 1×, 60×, 300×, 1200×, 6000× |
 | Pause / Reset to now | Freeze time / jump back to the current UTC time |
 | Orbit tracks / Labels | Show or hide orbit lines and name labels |
@@ -79,6 +83,9 @@ pages, WMO OSCAR, CEOS/eoPortal and Wikipedia. Statuses reflect late 2026.
 | Metop-B | Sun-synchronous polar | 817 km | 98.7° | Morning orbit, 09:30 LST descending node |
 | Metop-C | Sun-synchronous polar | 817 km | 98.7° | Same plane as Metop-B |
 | Metop-SG-A1 | Sun-synchronous polar | 824 km | 98.7° | Launched Aug 2025, commissioning |
+| Sentinel-3A | Sun-synchronous polar | 814.5 km | 98.65° | Ocean/land monitoring, 10:00 LST descending node |
+| Sentinel-3B | Sun-synchronous polar | 814.5 km | 98.65° | Same plane as Sentinel-3A, ~140° out of phase |
+| Sentinel-3C | Sun-synchronous polar | 815 km | 98.6° | Launched Sep 2026, commissioning |
 | Sentinel-6 Michael Freilich | LEO | 1336 km | 66° | Ocean altimetry, non-sun-synchronous |
 | Sentinel-6B | LEO | 1336 km | 66° | Launched Nov 2025, commissioning |
 

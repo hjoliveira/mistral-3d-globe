@@ -189,7 +189,7 @@ function selectSatellite(id) {
   infoEl.classList.remove('hidden');
   infoEl.querySelector('.close').addEventListener('click', closeInfo);
   infoEl.querySelector('.follow').addEventListener('click', () => startFollow(id));
-  infoEl.querySelector('.unfollow').addEventListener('click', stopFollow);
+  infoEl.querySelector('.unfollow').addEventListener('click', () => setView(GLOBE_VIEW));
   updateLiveInfo();
 }
 
@@ -275,6 +275,14 @@ document.getElementById('toggle-labels').addEventListener('change', (event) => {
 
 document.getElementById('view-globe').addEventListener('click', () => setView(GLOBE_VIEW));
 document.getElementById('view-geo').addEventListener('click', () => setView(GEO_VIEW));
+
+const menuToggle = document.getElementById('menu-toggle');
+menuToggle.addEventListener('click', () => {
+  const collapsed = document.body.classList.toggle('menu-collapsed');
+  menuToggle.setAttribute('aria-expanded', String(!collapsed));
+  menuToggle.textContent = collapsed ? '☰' : '✕';
+  menuToggle.title = collapsed ? 'Open menu' : 'Collapse menu';
+});
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();

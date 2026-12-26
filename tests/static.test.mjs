@@ -34,3 +34,23 @@ test('Earth texture is bundled locally', () => {
   assert.ok(existsSync(texture), 'assets/earth-blue-marble.jpg missing');
   assert.ok(readFileSync(texture).length > 100000, 'texture looks truncated');
 });
+
+test('collapsible menu wiring is present', () => {
+  const html = readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /id="menu-toggle"/);
+  assert.match(html, /aria-controls="sidebar"/);
+  const main = readFileSync(path.join(root, 'src', 'main.js'), 'utf8');
+  assert.match(main, /menu-collapsed/);
+  assert.match(main, /getElementById\('menu-toggle'\)/);
+  const css = readFileSync(path.join(root, 'styles.css'), 'utf8');
+  assert.match(css, /body\.menu-collapsed #sidebar/);
+  assert.match(css, /body\.menu-collapsed #menu-toggle/);
+});
+
+test('free camera button stops following and returns to the globe view', () => {
+  const main = readFileSync(path.join(root, 'src', 'main.js'), 'utf8');
+  assert.ok(
+    main.includes("infoEl.querySelector('.unfollow').addEventListener('click', () => setView(GLOBE_VIEW))"),
+    'unfollow button should call setView(GLOBE_VIEW)'
+  );
+});
