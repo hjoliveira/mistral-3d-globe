@@ -66,3 +66,11 @@ test('free camera button stops following and returns to the globe view', () => {
     'unfollow button should call setView(GLOBE_VIEW)'
   );
 });
+
+test('visible sun is aligned with the directional light', () => {
+  const globe = readFileSync(path.join(root, 'src', 'globe.js'), 'utf8');
+  assert.match(globe, /export function createSun/);
+  const main = readFileSync(path.join(root, 'src', 'main.js'), 'utf8');
+  assert.match(main, /createSun\(\)/);
+  assert.match(main, /sun\.position\.copy\(sunLight\.position\)/);
+});

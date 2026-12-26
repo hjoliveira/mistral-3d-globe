@@ -9,6 +9,8 @@ no API keys.
 ## Features
 
 - **Textured 3D Earth** (NASA Blue Marble, bundled locally) with an atmospheric glow and a starfield.
+- **Visible Sun**: a glowing sun disk with a soft corona, placed along the directional light's
+  direction so the scene lighting and the Sun agree; the Earth occludes it when passing in front.
 - **Day/night cycle with city lights**: a custom shader blends the day texture with a bundled NASA
   Black Marble night texture along a soft terminator, with a warm sunset tint; the cycle follows
   the simulation clock as the Earth rotates.
@@ -111,6 +113,8 @@ This is a visualisation, not an orbit-determination tool:
 - The Sun's direction is fixed in the inertial frame, so there is no seasonal terminator tilt;
   the day/night cycle comes from Earth's rotation.
 - Sub-satellite points are geocentric, not geodetic.
+- The visible Sun is a stylized billboard at a fixed direction (angular size exaggerated), not an
+  astronomical ephemeris; seasonal solar motion is not modelled.
 - Spacecraft geometry is a **stylized approximation** of each family, not an engineering model.
   Attitude is simplified: LEO spacecraft point their antenna face at Earth and rotate their solar
   wings toward the Sun; GEO spacecraft keep a fixed nadir orientation. Sizes remain exaggerated
@@ -122,7 +126,7 @@ This is a visualisation, not an orbit-determination tool:
 index.html          import map (Three.js r160), layout, sidebar and info panel
 styles.css          dark glass UI
 src/main.js         scene setup, render loop, time simulation, attitude, UI wiring, camera follow
-src/globe.js        Three.js factories: Earth, atmosphere, starfield, spacecraft, orbit lines
+src/globe.js        Three.js factories: Earth, atmosphere, starfield, sun, spacecraft, orbit lines
 src/models.js       procedural spacecraft geometry, materials, solar-cell panel texture
 src/recipes.js      per-family model dimensions (pure data)
 src/orbits.js       pure math: GMST, ECI↔scene transforms, circular-orbit propagation

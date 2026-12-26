@@ -18,7 +18,8 @@ import {
   createGeoRing,
   createOrbitLine,
   createSpacecraftMesh,
-  createStarfield
+  createStarfield,
+  createSun
 } from './globe.js';
 
 const SPEEDS = [1, 60, 300, 1200, 6000];
@@ -56,6 +57,10 @@ const sunLight = new THREE.DirectionalLight(0xffffff, 2.4);
 sunLight.position.set(30, 8, 18);
 scene.add(sunLight);
 scene.add(createStarfield());
+
+const sun = createSun();
+sun.position.copy(sunLight.position).normalize().multiplyScalar(800);
+scene.add(sun);
 
 const earthGroup = new THREE.Group();
 scene.add(earthGroup);
