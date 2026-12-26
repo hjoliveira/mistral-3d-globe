@@ -38,8 +38,20 @@ r160 via an import map in `index.html`); the Earth texture is bundled in `assets
 
 ## Deploy
 
-The repository root is the site root. On GitHub Pages, choose **Settings → Pages → Deploy from
-a branch → `main` / `(root)`**. There is nothing to build.
+A GitHub Actions workflow (`.github/workflows/pages.yml`) runs the test suite and deploys the
+site automatically on every push to `main`. One-time setup:
+
+1. In the repository, go to **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+
+The site is then published at `https://<owner>.github.io/mistral-3d-globe/`. The workflow can
+also be triggered manually via **Actions → Deploy to GitHub Pages → Run workflow**. Only the
+files the app needs (`index.html`, `styles.css`, `src/`, `assets/`) are uploaded.
+
+Note: GitHub Pages on a private repository requires GitHub Pro; on the free plan the repository
+must be public. All app paths are relative, so the project-site subpath works without changes,
+and deploying this project site does not affect any other Pages site (such as a personal
+`<owner>.github.io` site).
 
 ## Controls
 
