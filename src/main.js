@@ -220,6 +220,13 @@ function updateLiveInfo() {
 
 const tmpTarget = new THREE.Vector3();
 const tmpDelta = new THREE.Vector3();
+const xAxis = new THREE.Vector3();
+const yAxis = new THREE.Vector3();
+const zAxis = new THREE.Vector3();
+const basis = new THREE.Matrix4();
+const qTmp = new THREE.Quaternion();
+const localSun = new THREE.Vector3();
+const sunDirection = sunLight.position.clone().normalize();
 
 function startFollow(id) {
   followId = id;
@@ -334,7 +341,22 @@ function animate(now) {
     const position = eciToScene(circularOrbitEci(def, simTime, EPOCH));
     mesh.position.set(position[0], position[1], position[2]);
     const ahead = eciToScene(circularOrbitEci(def, new Date(simTimeMs + 10000), EPOCH));
-    mesh.lookAt(ahead[0], ahead[1], ahead[2]);
+    zAxis.copy(mesh.position).normalize().negate();
+    xAxis.set(ahead[0], ahead[1], ahead[2]).sub(mesh.position).normalize();
+    yAxis.crossVectors(zAxis, xAxis).normalize();
+    xAxis.crossVectors(yAxis, zAxis).normalize();
+    mesh.quaternion.setFromRotationMatrix(basis.makeBasis(xAxis, yAxis, zAxis));
+  }
+
+  for (const { mesh } of satellites.values()) {
+    const wings = mesh.userData.wings;
+    if (!wings || wings.length === 0) continue;
+    mesh.getWorldQuaternion(qTmp).invert();
+    localSun.copy(sunDirection).applyQuaternion(qTmp);
+    const angle = Math.atan2(localSun.z, localSun.y);
+    for (const wing of wings) {
+      wing.rotation.x = angle;
+    }
   }
 
   if (followId) {

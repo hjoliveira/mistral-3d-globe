@@ -7,6 +7,7 @@ export const SIDEREAL_DAY_MINUTES = 1436.068;
 export const SPACECRAFT = [
   {
     id: 'meteosat-12',
+    model: 'mtg',
     name: 'Meteosat-12',
     subtitle: 'MTG-I1 · prime imager at 0°',
     kind: 'GEO',
@@ -20,6 +21,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'meteosat-9',
+    model: 'msg',
     name: 'Meteosat-9',
     subtitle: 'MSG-2 · Indian Ocean Data Coverage',
     kind: 'GEO',
@@ -33,6 +35,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'metop-b',
+    model: 'metop',
     name: 'Metop-B',
     subtitle: 'EUMETSAT Polar System · morning orbit',
     kind: 'LEO',
@@ -47,6 +50,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'metop-c',
+    model: 'metop',
     name: 'Metop-C',
     subtitle: 'EUMETSAT Polar System · morning orbit',
     kind: 'LEO',
@@ -61,6 +65,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'metop-sg-a1',
+    model: 'metopsg',
     name: 'Metop-SG-A1',
     subtitle: 'EPS-SG · carries Copernicus Sentinel-5',
     kind: 'LEO',
@@ -75,6 +80,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'sentinel-3a',
+    model: 'sentinel3',
     name: 'Sentinel-3A',
     subtitle: 'Copernicus · ocean & land monitoring',
     kind: 'LEO',
@@ -89,6 +95,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'sentinel-3b',
+    model: 'sentinel3',
     name: 'Sentinel-3B',
     subtitle: 'Copernicus · ocean & land monitoring',
     kind: 'LEO',
@@ -103,6 +110,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'sentinel-3c',
+    model: 'sentinel3',
     name: 'Sentinel-3C',
     subtitle: 'Copernicus · commissioning',
     kind: 'LEO',
@@ -117,6 +125,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'sentinel-6mf',
+    model: 'sentinel6',
     name: 'Sentinel-6 Michael Freilich',
     subtitle: 'Ocean altimetry · EUMETSAT/NASA/NOAA/ESA/CNES',
     kind: 'LEO',
@@ -131,6 +140,7 @@ export const SPACECRAFT = [
   },
   {
     id: 'sentinel-6b',
+    model: 'sentinel6',
     name: 'Sentinel-6B',
     subtitle: 'Ocean altimetry · commissioning',
     kind: 'LEO',
