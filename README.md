@@ -14,6 +14,10 @@ no API keys.
 - **Low-Earth-orbit fleet**: Metop-B, Metop-C and Metop-SG-A1 plus Sentinel-3A, Sentinel-3B and
   Sentinel-3C in sun-synchronous polar orbits, and Sentinel-6 Michael Freilich and Sentinel-6B
   in a 66° inclined altimetry orbit.
+- **Detailed procedural models**: per-family spacecraft geometry — MSG's cylindrical drum with
+  body-mounted solar panels, MTG and Sentinel-6 twin wings, Metop/Metop-SG and Sentinel-3 single
+  arrays — with solar-cell textures, gold-foil and white materials, nadir-pointing antennas and
+  Sun-tracking solar wings.
 - **Physically consistent animation**: the Earth rotates at the sidereal rate (GMST), LEO
   spacecraft propagate along their orbit planes, and GEO spacecraft stay fixed over their
   longitude. Distances are to scale (spacecraft body sizes are exaggerated for visibility).
@@ -102,16 +106,22 @@ This is a visualisation, not an orbit-determination tool:
 - Earth rotation uses the standard GMST polynomial; GEO spacecraft are ideal geostationary
   (zero inclination and eccentricity).
 - Sub-satellite points are geocentric, not geodetic.
+- Spacecraft geometry is a **stylized approximation** of each family, not an engineering model.
+  Attitude is simplified: LEO spacecraft point their antenna face at Earth and rotate their solar
+  wings toward the Sun; GEO spacecraft keep a fixed nadir orientation. Sizes remain exaggerated
+  for visibility.
 
 ## Project structure
 
 ```
 index.html          import map (Three.js r160), layout, sidebar and info panel
 styles.css          dark glass UI
-src/main.js         scene setup, render loop, time simulation, UI wiring, camera follow
+src/main.js         scene setup, render loop, time simulation, attitude, UI wiring, camera follow
 src/globe.js        Three.js factories: Earth, atmosphere, starfield, spacecraft, orbit lines
+src/models.js       procedural spacecraft geometry, materials, solar-cell panel texture
+src/recipes.js      per-family model dimensions (pure data)
 src/orbits.js       pure math: GMST, ECI↔scene transforms, circular-orbit propagation
-src/fleet.js        spacecraft catalogue (data only)
+src/fleet.js        spacecraft catalogue (data only, references model recipes)
 assets/             bundled NASA Blue Marble Earth texture
 tests/              Node test suite (no dependencies)
 ```

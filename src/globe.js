@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { EARTH_RADIUS_KM, GEO_ALTITUDE_KM, kmToSceneUnits } from './orbits.js';
+import { buildSpacecraftModel } from './models.js';
 
 export function createStarfield(count = 4000) {
   const positions = new Float32Array(count * 3);
@@ -73,7 +74,6 @@ export function createEarth(texture) {
 export function createSpacecraftMesh(sat) {
   const group = new THREE.Group();
   const isGeo = sat.kind === 'GEO';
-  const scale = isGeo ? 3.2 : 1;
 
   const marker = new THREE.Mesh(
     new THREE.SphereGeometry(isGeo ? 0.05 : 0.018, 16, 12),
@@ -81,27 +81,12 @@ export function createSpacecraftMesh(sat) {
   );
   group.add(marker);
 
-  const body = new THREE.Mesh(
-    new THREE.BoxGeometry(0.016 * scale, 0.016 * scale, 0.024 * scale),
-    new THREE.MeshStandardMaterial({ color: 0xd8d8d8, metalness: 0.6, roughness: 0.4 })
-  );
-  group.add(body);
-
-  const panelGeometry = new THREE.BoxGeometry(0.05 * scale, 0.0015 * scale, 0.018 * scale);
-  const panelMaterial = new THREE.MeshStandardMaterial({
-    color: 0x16345c,
-    metalness: 0.3,
-    roughness: 0.6,
-    emissive: 0x0a1a33
-  });
-  const leftPanel = new THREE.Mesh(panelGeometry, panelMaterial);
-  leftPanel.position.x = -0.036 * scale;
-  const rightPanel = new THREE.Mesh(panelGeometry, panelMaterial);
-  rightPanel.position.x = 0.036 * scale;
-  group.add(leftPanel, rightPanel);
+  const model = buildSpacecraftModel(sat.model);
+  model.scale.setScalar(isGeo ? 0.06 : 0.02);
+  group.add(model);
 
   const hitArea = new THREE.Mesh(
-    new THREE.SphereGeometry(isGeo ? 0.16 : 0.06, 8, 6),
+    new THREE.SphereGeometry(isGeo ? 0.2 : 0.08, 8, 6),
     new THREE.MeshBasicMaterial({ visible: false })
   );
   hitArea.userData.satelliteId = sat.id;
@@ -109,6 +94,7 @@ export function createSpacecraftMesh(sat) {
 
   group.userData.marker = marker;
   group.userData.hitArea = hitArea;
+  group.userData.wings = model.userData.wings;
   return group;
 }
 
