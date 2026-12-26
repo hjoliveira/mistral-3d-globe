@@ -62,19 +62,19 @@ scene.add(earthGroup);
 const geoRing = createGeoRing();
 earthGroup.add(geoRing);
 
-new THREE.TextureLoader().load(
-  'assets/earth-blue-marble.jpg',
-  (texture) => {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    earthGroup.add(createEarth(texture));
-    document.getElementById('loading').classList.add('hidden');
-  },
-  undefined,
-  () => {
-    document.getElementById('loading').textContent = 'Failed to load the Earth texture.';
-  }
-);
+const loadingManager = new THREE.LoadingManager();
+loadingManager.onLoad = () => document.getElementById('loading').classList.add('hidden');
+loadingManager.onError = (url) => {
+  document.getElementById('loading').textContent = `Failed to load ${url}`;
+};
+const textureLoader = new THREE.TextureLoader(loadingManager);
+const dayTexture = textureLoader.load('assets/earth-blue-marble.jpg');
+const nightTexture = textureLoader.load('assets/earth-night.jpg');
+for (const texture of [dayTexture, nightTexture]) {
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+}
+earthGroup.add(createEarth(dayTexture, nightTexture, sunLight.position));
 
 const satellites = new Map();
 const pickTargets = [];

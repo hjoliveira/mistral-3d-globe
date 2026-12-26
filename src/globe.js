@@ -32,14 +32,49 @@ export function createStarfield(count = 4000) {
   return new THREE.Points(geometry, material);
 }
 
-export function createEarth(texture) {
+export function createEarth(dayTexture, nightTexture, sunPosition) {
   const group = new THREE.Group();
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 96, 64),
-    new THREE.MeshPhongMaterial({
-      map: texture,
-      shininess: 12,
-      specular: new THREE.Color(0x333333)
+    new THREE.ShaderMaterial({
+      uniforms: {
+        dayTexture: { value: dayTexture },
+        nightTexture: { value: nightTexture },
+        sunDirection: { value: sunPosition.clone().normalize() }
+      },
+      vertexShader: [
+        'varying vec2 vUv;',
+        'varying vec3 vWorldNormal;',
+        'void main() {',
+        '  vUv = uv;',
+        '  vWorldNormal = normalize(mat3(modelMatrix) * normal);',
+        '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);',
+        '}'
+      ].join('\n'),
+      fragmentShader: [
+        'uniform sampler2D dayTexture;',
+        'uniform sampler2D nightTexture;',
+        'uniform vec3 sunDirection;',
+        'varying vec2 vUv;',
+        'varying vec3 vWorldNormal;',
+        'void main() {',
+        '  vec3 normal = normalize(vWorldNormal);',
+        '  float cosAngle = dot(normal, sunDirection);',
+        '  float dayMix = smoothstep(-0.12, 0.25, cosAngle);',
+        '  vec3 dayColor = texture2D(dayTexture, vUv).rgb;',
+        '  vec3 nightColor = texture2D(nightTexture, vUv).rgb;',
+        '  float diffuse = max(cosAngle, 0.0);',
+        '  vec3 dayLit = dayColor * (0.12 + 1.05 * diffuse);',
+        '  vec3 nightLit = nightColor * 1.6 + dayColor * 0.05;',
+        '  vec3 color = mix(nightLit, dayLit, dayMix);',
+        '  float d = (cosAngle - 0.03) / 0.16;',
+        '  float sunset = exp(-d * d);',
+        '  color += vec3(1.0, 0.42, 0.14) * sunset * 0.16;',
+        '  gl_FragColor = vec4(color, 1.0);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
     })
   );
   group.add(mesh);
