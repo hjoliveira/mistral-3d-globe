@@ -38,8 +38,10 @@ r160 via an import map in `index.html`); the Earth texture is bundled in `assets
 
 ## Deploy
 
-A GitHub Actions workflow (`.github/workflows/pages.yml`) runs the test suite and deploys the
-site automatically on every push to `main`. One-time setup:
+A GitHub Actions workflow (`.github/workflows/pages.yml`) runs the test suite on every pull
+request and on pushes to `main`, and deploys the site automatically once tests pass on `main`.
+The deploy job is skipped for pull requests and only holds `pages: write` / `id-token: write`
+permissions. One-time setup for deployment:
 
 1. In the repository, go to **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
